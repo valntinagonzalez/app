@@ -1,0 +1,193 @@
+{
+  "project_name": "The Porch Baker and Dessert",
+  "theme_decision": "Light romantic theme with warm rose-blush hues (#FFF7F8, #FFE8EC, #F8719D, #9D174D, #4A1D2F) inspired by Parisian patisseries and vintage porch bakeries. Soft luxury and romantic indulgence.",
+  "target_audience": "Local dessert lovers, families, couples in West Jordan / Salt Lake County, Utah looking for handcrafted cakes, artisanal pastries, celebratory desserts, and warm porch hospitality.",
+  "language": "es",
+  "typography": {
+    "heading_font": "Playfair Display, Cormorant Garamond, serif",
+    "subheading_font": "Outfit, Montserrat, sans-serif",
+    "body_font": "Plus Jakarta Sans, Inter, sans-serif",
+    "accent_font": "Caveat, cursive",
+    "font_imports": "@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');",
+    "scale": {
+      "hero_title": "text-4xl sm:text-5xl lg:text-6xl font-serif tracking-tight leading-[1.1]",
+      "section_title": "text-2xl sm:text-3xl lg:text-4xl font-serif tracking-tight",
+      "subtitle": "text-lg sm:text-xl font-normal text-rose-950/80 leading-relaxed",
+      "eyebrow": "text-xs uppercase tracking-[0.25em] font-semibold text-rose-600",
+      "body": "text-base leading-relaxed text-stone-700",
+      "caption": "text-sm text-stone-500"
+    }
+  },
+  "colors": {
+    "palette_name": "Romantic Rose & Porch Warmth",
+    "archetype": "Pastel & Soft paired with Luxury Warmth",
+    "tokens": {
+      "bg_primary": "#FFF7F8",
+      "bg_secondary": "#FFF0F3",
+      "bg_surface": "#FFFFFF",
+      "bg_glass": "rgba(255, 255, 255, 0.82)",
+      "primary": "#E11D48",
+      "primary_hover": "#BE123C",
+      "primary_foreground": "#FFFFFF",
+      "rose_dark": "#4A1D2F",
+      "rose_plum": "#831843",
+      "rose_soft": "#FCE7F3",
+      "rose_accent": "#FB7185",
+      "gold_accent": "#D4AF37",
+      "text_main": "#2E1020",
+      "text_muted": "#6E4D5B",
+      "border_soft": "rgba(244, 114, 182, 0.22)",
+      "border_card": "rgba(225, 29, 72, 0.12)"
+    }
+  },
+  "interactive_elements": {
+    "falling_petals": {
+      "enabled": true,
+      "description": "Continuous delicate falling pink rose petals across the screen rendered via HTML5 Canvas with smooth rotation, slight sway, natural flutter, and user toggle to pause/play animation for accessibility.",
+      "petal_colors": ["#F472B6", "#FB7185", "#FDA4AF", "#FBCFE8", "#F43F5E"],
+      "particle_count": 22
+    },
+    "seasonal_christmas_toggle": {
+      "enabled": true,
+      "default_visible": true,
+      "description": "Festive Christmas banner & specialty holiday dessert cards with a toggle switch to show or hide the seasonal section seamlessly."
+    },
+    "loyalty_card_system": {
+      "enabled": true,
+      "title": "Programa de Lealtad: 5 Visitas = 10% OFF",
+      "description": "Informative & interactive visual punch card demonstrating the physical ticket loyalty reward. Users can click on stamps to preview their 5-visit milestone unlocking 10% off on their next artisanal dessert purchase."
+    }
+  },
+  "business_info": {
+    "name": "The Porch Baker and Dessert",
+    "category": "Pastelería & Repostería Artesanal",
+    "tagline": "Dulzura hecha a mano, momentos inolvidables en tu mesa",
+    "address": "7604 S Redwood Rd, West Jordan, UT 84084",
+    "google_maps_embed_url": "https://maps.google.com/maps?q=7604%20S%20Redwood%20Rd,%20West%20Jordan,%20UT%2084084&t=&z=15&ie=UTF8&iwloc=&output=embed",
+    "google_maps_directions_url": "https://www.google.com/maps/dir/?api=1&destination=7604+S+Redwood+Rd,+West+Jordan,+UT+84084",
+    "hours_note": "Horarios de apertura próximamente. ¡Visítanos pronto en West Jordan!",
+    "social_links": {
+      "facebook": "https://facebook.com",
+      "instagram": "https://instagram.com",
+      "tiktok": "https://tiktok.com",
+      "doordash": {
+        "status": "available_soon",
+        "badge_text": "Próximamente en DoorDash",
+        "notify_modal": true
+      }
+    }
+  },
+  "image_urls": {
+    "hero_featured_dessert": {
+      "url": "https://images.unsplash.com/photo-1611293388250-580b08c4a145?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwyfHxhcnRpc2FuJTIwcGFzdHJ5JTIwY2FrZSUyMGRlc3NlcnR8ZW58MHx8fHwxNzk3MTQyNzQ3fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Pastel de fresas y crema artesanal de The Porch Baker",
+      "category": "hero"
+    },
+    "menu_slice_cake": {
+      "url": "https://images.unsplash.com/photo-1761637604927-e3656dc81383?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwzfHxhcnRpc2FuJTIwcGFzdHJ5JTIwY2FrZSUyMGRlc3NlcnR8ZW58MHx8fHwxNzk3MTQyNzQ3fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Rebanada de pastel de capas con frutos rojos frescos",
+      "category": "menu"
+    },
+    "menu_bakery_showcase": {
+      "url": "https://images.unsplash.com/photo-1583338917451-face2751d8d5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwxfHxhcnRpc2FuJTIwcGFzdHJ5JTIwY2FrZSUyMGRlc3NlcnR8ZW58MHx8fHwxNzk3MTQyNzQ3fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Vitrinas con tartaletas finas y postres de autor",
+      "category": "menu"
+    },
+    "menu_croissants": {
+      "url": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwyfHxmcmVuY2glMjBiYWtlcnklMjBjcm9pc3NhbnQlMjBtYWNhcm9uc3xlbnwwfHx8fDE3OTcxNDI3NDd8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Croissants horneados a la perfección dorados y hojaldrados",
+      "category": "menu"
+    },
+    "menu_pastries_tray": {
+      "url": "https://images.unsplash.com/photo-1483695028939-5bb13f8648b0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwzfHxmcmVuY2glMjBiYWtlcnklMjBjcm9pc3NhbnQlMjBtYWNhcm9uc3xlbnwwfHx8fDE3OTcxNDI3NDd8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Bandeja de panecillos dulces y hojaldres recién salidos del horno",
+      "category": "menu"
+    },
+    "christmas_gingerbread": {
+      "url": "https://images.unsplash.com/photo-1610562275255-03b7fa0d4655?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MTJ8MHwxfHNlYXJjaHwxfHxjaHJpc3RtYXMlMjBob2xpZGF5JTIwY29va2llcyUyMGRlc3NlcnR8ZW58MHx8fHwxNzk3MTQyNzQ3fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Galletas navideñas artesanales decoradas a mano",
+      "category": "christmas_section"
+    },
+    "christmas_holiday_tray": {
+      "url": "https://images.unsplash.com/photo-1639610806386-661d00972b55?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MTJ8MHwxfHNlYXJjaHwyfHxjaHJpc3RtYXMlMjBob2xpZGF5JTIwY29va2llcyUyMGRlc3NlcnR8ZW58MHx8fHwxNzk3MTQyNzQ3fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Surtido especial de dulces y galletas festivas navideñas",
+      "category": "christmas_section"
+    }
+  },
+  "sections_breakdown": [
+    {
+      "id": "navbar",
+      "name": "Barra de Navegación Romántica",
+      "structure": "Sticky glassmorphic bar (backdrop-blur-xl bg-white/85 border-b border-rose-200/50). Brand monogram SVG logo, navigation links (Inicio, Menú Dulce, Club 10% Off, Navidad, Ubicación), DoorDash badge 'Pronto', Petals toggle button, Contact CTA button.",
+      "data_testids": ["navbar", "nav-logo", "nav-link-menu", "nav-link-loyalty", "nav-link-christmas", "nav-link-location", "nav-doordash-pill", "nav-petal-toggle", "nav-cta-contact"]
+    },
+    {
+      "id": "hero",
+      "name": "Hero Cinematográfico & Romántico",
+      "structure": "Asymmetric editorial layout. Left: Romantic badge ('Recién horneado en West Jordan, Utah'), H1 with Playfair Display ('El rincón más dulce de tus momentos'), subtitle with bakery warmth, dual CTA buttons ('Explorar Menú', 'Nuestra Ubicación'), social icon pill bar. Right: Layered frame featuring strawberry cream artisan cake with subtle floating badges ('100% Hecho a Mano', '5 visitas = 10% OFF').",
+      "data_testids": ["hero-section", "hero-title", "hero-subtitle", "hero-menu-button", "hero-location-button", "hero-social-instagram", "hero-social-facebook", "hero-social-tiktok", "hero-featured-image"]
+    },
+    {
+      "id": "editorial_ticker",
+      "name": "Cinta Editorial Continua",
+      "structure": "react-fast-marquee smooth slow scroll in pale rose cream. Words: '✦ Pasteles de Autor ✦ Croissants de Mantequilla ✦ Galletas Navideñas ✦ 5 Visitas = 10% OFF ✦ West Jordan Utah ✦ Pedidos Especiales'.",
+      "data_testids": ["editorial-ticker"]
+    },
+    {
+      "id": "loyalty_section",
+      "name": "Club de Lealtad: 5 Visitas = 10% Off",
+      "structure": "Highlighting the physical ticket concept. Elegant interactive punch-ticket illustration with 5 stamp slots. Interactive click to simulate collecting 5 stamps, revealing an animated 10% discount badge celebration with celebratory confetti/sparkles and explanation: 'Pide tu tarjeta física en tu primera compra. Acumula 5 sellos con tus tickets y recibe 10% de descuento en tu próxima delicia.'",
+      "data_testids": ["loyalty-section", "loyalty-card", "loyalty-stamp-1", "loyalty-stamp-2", "loyalty-stamp-3", "loyalty-stamp-4", "loyalty-stamp-5", "loyalty-reset-button", "loyalty-status-message"]
+    },
+    {
+      "id": "christmas_section",
+      "name": "Especial de Temporada: Navidad Dulce",
+      "structure": "Removable/Toggleable holiday section. Gold & velvet red ribbon touches, festive pine garland subtle SVG accents, featured holiday treats (Galletas de Jengibre Decoradas, Tronco Navideño de Chocolate, Caja de Regalo Festiva), and a toggle control ('Mostrar/Ocultar sección navideña').",
+      "data_testids": ["christmas-section", "christmas-toggle-btn", "christmas-card-gingerbread", "christmas-card-holidaybox", "christmas-order-notice"]
+    },
+    {
+      "id": "menu_showcase",
+      "name": "Nuestras Creaciones Artesanales",
+      "structure": "Curated bento grid of categories with tabs: Todos, Pasteles de Ensueño, Hojaldres & Panadería, Bocaditos Dulces. Cards feature high quality imagery, descriptions, dietary highlights (Hecho diario, Mantequilla pura), and order inquiry button.",
+      "data_testids": ["menu-section", "menu-tab-all", "menu-tab-cakes", "menu-tab-pastries", "menu-grid"]
+    },
+    {
+      "id": "doordash_announcement",
+      "name": "Entrega a Domicilio: DoorDash Disponible Pronto",
+      "structure": "Dedicated spotlight card highlighting DoorDash delivery integration 'Próximamente disponible en DoorDash para West Jordan y alrededores'. Includes an email alert box for users to be notified when DoorDash launches.",
+      "data_testids": ["doordash-section", "doordash-badge", "doordash-notify-input", "doordash-notify-submit"]
+    },
+    {
+      "id": "location_and_hours",
+      "name": "Encuéntranos en West Jordan",
+      "structure": "Two-column bento card. Left: Physical address '7604 S Redwood Rd, West Jordan, UT 84084', note on opening schedule announcement, phone/WhatsApp contact button, and 'Cómo Llegar' link to Google Maps directions. Right: Embedded interactive Google Maps iframe with rounded luxury borders and location pin marker card.",
+      "data_testids": ["location-section", "location-address", "location-hours-note", "location-directions-btn", "location-map-frame"]
+    },
+    {
+      "id": "footer",
+      "name": "Pie de Página Elegante",
+      "structure": "Deep romantic berry background (#2E1020). Large stylized branding 'The Porch Baker & Dessert', quick links, social media buttons (Instagram, Facebook, TikTok), DoorDash status pill, copyright 2026, and handmade baking quote.",
+      "data_testids": ["footer-section", "footer-social-ig", "footer-social-fb", "footer-social-tt", "footer-copyright"]
+    }
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+    "do_not_s": [
+      "DO NOT use generic pure black #000000 or pure grey #808080. Tint neutrals with warm berry/rose tones.",
+      "DO NOT use generic SaaS blue or harsh neon green.",
+      "DO NOT make transparent headers where text collides with moving images. Use glassmorphic backdrop-blur-xl bg-white/85 with 1px border-rose-200/50.",
+      "DO NOT rely on empty placeholder images or external placeholder services. Use only the provided Unsplash URLs.",
+      "DO NOT use universal transition 'transition: all'. Apply targeted transitions.",
+      "DO NOT center-align the entire app container."
+    ],
+    "must_haves": [
+      "Keep the primary website language in natural, inviting Spanish as requested.",
+      "Ensure the canvas rose petals particle effect is smooth (60fps), lightweight, non-blocking, and includes an accessible pause/resume switch.",
+      "Include the interactive loyalty ticket component explaining the 5 visits = 10% off promotion with clickable punch stamps.",
+      "Include the toggleable Christmas seasonal section that can be easily hidden or shown.",
+      "Display official location '7604 S Redwood Rd, West Jordan, UT 84084' with working Google Maps embed.",
+      "Include social links for Facebook, Instagram, TikTok, and DoorDash marked as 'Disponible Pronto'.",
+      "Attach 'data-testid' to all buttons, navigation anchors, inputs, stamps, and primary interactive containers.",
+      "Implement smooth scrolling with lenis and fluid entrance animations with framer-motion."
+    ]
+  }
+}

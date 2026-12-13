@@ -1,0 +1,25 @@
+# PRD — The Porch Baker and Dessert
+
+## Original problem statement
+"Sí, ese será el nombre. En la página web quiero que caigan como algunos pétalos de rosa pero rosados. También quiero poner mi Facebook, Instagram, tik tok y DoorDash, también quiero poner la ubicación y una parte que tenga que por 5 visitas con un ticket pueden tener el 10% off."
+Follow-ups: name "The Porch Baker and Dessert"; IG/FB/TikTok links; DoorDash "available soon"; address 7604 S Redwood Rd, West Jordan, UT 84084; hours TBD; loyalty = info section w/ physical ticket; style elegant/romantic pink; Christmas section to use now and remove later; menu screenshots with prices (Local / DoorDash).
+
+## Architecture
+React landing page (no backend use). framer-motion + lenis. Components in /app/frontend/src/components/porch/. Content in config.js and menuData.js. `SHOW_CHRISTMAS` flag in config.js toggles Christmas section + nav link.
+
+## Personas
+Local dessert lovers in West Jordan / Salt Lake County (Spanish-speaking).
+
+## Implemented (2026-12-13)
+- Canvas falling pink rose petals (pause toggle), Lenis smooth scroll
+- Hero: masked line reveal, 3D tilt + parallax, rotating 10% badge, socials
+- Marquee, bento of dessert categories, full menu with 4 tabs and Local/DoorDash prices
+- Christmas section with seasonal prices + order via IG/FB (removable flag)
+- Loyalty ticket (5 visitas = 10% off) interactive demo
+- Location: map embed, directions, hours "muy pronto", DoorDash available soon, socials; footer
+- SVG logo + favicon
+
+## Backlog
+- P1: Replace stock photos with the owner's real product photos
+- P1: Add opening hours once known; activate DoorDash link when live
+- P2: English version toggle

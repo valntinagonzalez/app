@@ -1,34 +1,31 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
-}
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Caveat:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
-}
+html, body { background: #FFF7F8; }
+body { font-family: "Plus Jakarta Sans", sans-serif; overflow-x: hidden; }
+.App { overflow-x: clip; }
+::selection { background: #FB7185; color: #fff; }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
-}
+.font-display { font-family: "Bodoni Moda", serif; font-optical-sizing: auto; }
+.font-hand { font-family: "Caveat", cursive; }
+.text-plum { color: #4A1D2F; }
+.bg-plum { background-color: #4A1D2F; }
+.from-plum\/85 { --tw-gradient-from: rgba(74, 29, 47, 0.85); --tw-gradient-to: rgba(74, 29, 47, 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.via-plum\/10 { --tw-gradient-to: rgba(74, 29, 47, 0); --tw-gradient-stops: var(--tw-gradient-from), rgba(74, 29, 47, 0.1), var(--tw-gradient-to); }
 
-.App-link {
-    color: #61dafb;
-}
+.arch { border-radius: 999px 999px 2rem 2rem; }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
-}
+.link-u { position: relative; }
+.link-u::after { content: ""; position: absolute; left: 0; bottom: -4px; height: 1px; width: 100%; background: #E11D48; transform: scaleX(0); transform-origin: right; transition: transform .4s cubic-bezier(.22,1,.36,1); }
+.link-u:hover::after { transform: scaleX(1); transform-origin: left; }
+
+.spin-slow { animation: spin 16s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.ticket { -webkit-mask: radial-gradient(circle 16px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 16px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat; mask: radial-gradient(circle 16px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 16px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat; }
+
+.snow { position: absolute; top: -10px; width: 5px; height: 5px; border-radius: 999px; background: rgba(255, 228, 230, 0.7); animation: snowfall linear infinite; }
+@keyframes snowfall { to { transform: translate3d(30px, 110vh, 0); } }
+
+.grain::before { content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .06; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+@media (prefers-reduced-motion: reduce) { .spin-slow, .snow { animation: none; } }
