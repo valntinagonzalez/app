@@ -1,13 +1,17 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Reveal, Kicker, Title, Accent } from "./Ui";
-import { MENU } from "../porch/menuData";
+import { MENU, itemPhoto } from "../porch/menuData";
+import { IMG } from "../porch/config";
 
 const Item = ({ r, i }) => (
-  <motion.li initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: i * 0.025 }} className="border-b border-ink/10 py-5">
-    <div className="flex items-baseline justify-between gap-6">
-      <span className="font-head text-[15px] uppercase tracking-[0.14em] text-ink sm:text-base">{r[0]}</span>
-      <span className="shrink-0 font-accent text-lg italic text-ink/80">{r[1]}</span>
+  <motion.li data-testid="menu-item" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: i * 0.03 }} className="group">
+    <div className="aspect-square overflow-hidden rounded-[1.25rem] bg-blush/40">
+      <img src={itemPhoto(r[0], IMG)} alt={r[0]} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+    </div>
+    <div className="mt-3 flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
+      <span className="font-head text-xs uppercase leading-snug tracking-[0.14em] text-ink sm:text-sm">{r[0]}</span>
+      <span className="shrink-0 font-accent text-base italic text-ink/80">{r[1]}</span>
     </div>
   </motion.li>
 );
@@ -32,7 +36,7 @@ export const MenuList = () => {
             ))}
           </div>
           <p className="mt-12 text-center text-[11px] uppercase tracking-[0.3em] text-ink/50">{cat.cols[0]}</p>
-          <ul key={tab} data-testid="menu-list" className="mx-auto mt-4 grid max-w-5xl gap-x-20 lg:grid-cols-2">
+          <ul key={tab} data-testid="menu-list" className="mx-auto mt-6 grid max-w-6xl grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4">
             {cat.items.map((r, i) => <Item key={r[0]} r={r} i={i} />)}
           </ul>
         </div>
