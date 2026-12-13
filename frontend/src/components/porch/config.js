@@ -19,6 +19,8 @@ const OWN = "https://customer-assets-cm19k8pv.emergentagent.net/job_rosa-rosada-
 const u = (id) =>
   `https://images.unsplash.com/${id}?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=80&w=1400`;
 
+export const LOGO = `${OWN}60b6646ac64c4f59_c8d30a71-d9e9-4329-b8f8-76e83b5861b8.jpeg`;
+
 export const IMG = {
   hero: `${OWN}5e6edce20cd2f9d5_728259f4-8e1c-40da-80d5-09a9abb6d536.jpeg`,
   pushPops: `${OWN}0fff89dcd935eba6_6e095f18-3c47-432a-a0c9-aa8530af9174.jpeg`,

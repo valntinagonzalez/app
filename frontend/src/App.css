@@ -1,7 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Caveat:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Jost:wght@300;400;500&display=swap");
 
-html, body { background: #FFF7F8; }
-body { font-family: "Plus Jakarta Sans", sans-serif; overflow-x: hidden; }
+html, body { background: #F6F2EC; }
+body { font-family: "Jost", sans-serif; overflow-x: hidden; }
+.font-title { font-family: "Tenor Sans", sans-serif; }
+.font-serif { font-family: "Cormorant Garamond", serif; }
+.font-body { font-family: "Jost", sans-serif; }
 .App { overflow-x: clip; }
 ::selection { background: #FB7185; color: #fff; }
 
@@ -15,7 +18,7 @@ body { font-family: "Plus Jakarta Sans", sans-serif; overflow-x: hidden; }
 .arch { border-radius: 999px 999px 2rem 2rem; }
 
 .link-u { position: relative; }
-.link-u::after { content: ""; position: absolute; left: 0; bottom: -4px; height: 1px; width: 100%; background: #E11D48; transform: scaleX(0); transform-origin: right; transition: transform .4s cubic-bezier(.22,1,.36,1); }
+.link-u::after { content: ""; position: absolute; left: 0; bottom: -4px; height: 1px; width: 100%; background: #F2A7BE; transform: scaleX(0); transform-origin: right; transition: transform .4s cubic-bezier(.22,1,.36,1); }
 .link-u:hover::after { transform: scaleX(1); transform-origin: left; }
 
 .spin-slow { animation: spin 16s linear infinite; }

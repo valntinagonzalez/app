@@ -3,15 +3,15 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import "@/App.css";
 import { Petals } from "@/components/porch/Petals";
-import { Nav } from "@/components/porch/Nav";
-import { Hero } from "@/components/porch/Hero";
-import { Marquee } from "@/components/porch/Marquee";
-import { MenuBento } from "@/components/porch/MenuBento";
-import { MenuList } from "@/components/porch/MenuList";
-import { Loyalty } from "@/components/porch/Loyalty";
-import { Christmas } from "@/components/porch/Christmas";
-import { Location } from "@/components/porch/Location";
-import { Footer } from "@/components/porch/Footer";
+import { Nav } from "@/components/site/Nav";
+import { Hero } from "@/components/site/Hero";
+import { Marquee } from "@/components/site/Marquee";
+import { Treats } from "@/components/site/Treats";
+import { MenuList } from "@/components/site/MenuList";
+import { Loyalty } from "@/components/site/Loyalty";
+import { Christmas } from "@/components/site/Christmas";
+import { Visit } from "@/components/site/Visit";
+import { Footer } from "@/components/site/Footer";
 import { SHOW_CHRISTMAS } from "@/components/porch/config";
 
 function App() {
@@ -36,17 +36,17 @@ function App() {
   }, []);
 
   return (
-    <div className="App grain bg-[#FFF7F8] text-plum">
+    <div className="App grain bg-ivory font-body text-ink">
       <Petals running={petals} />
       <Nav petals={petals} setPetals={setPetals} />
       <main>
         <Hero />
         <Marquee />
-        <MenuBento />
+        <Treats />
         <MenuList />
         {SHOW_CHRISTMAS && <Christmas />}
         <Loyalty />
-        <Location />
+        <Visit />
       </main>
       <Footer />
     </div>
