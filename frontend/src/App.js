@@ -8,7 +8,6 @@ import { Hero } from "@/components/bloom/Hero";
 import { Marquee } from "@/components/bloom/Marquee";
 import { Treats } from "@/components/bloom/Treats";
 import { MenuList } from "@/components/bloom/MenuList";
-import { Loyalty } from "@/components/bloom/Loyalty";
 import { Christmas } from "@/components/bloom/Christmas";
 import { Visit } from "@/components/bloom/Visit";
 import { Footer } from "@/components/bloom/Footer";
@@ -45,7 +44,6 @@ function App() {
         <Treats />
         <MenuList />
         {SHOW_CHRISTMAS && <Christmas />}
-        <Loyalty />
         <Visit />
       </main>
       <Footer />

@@ -1,6 +1,6 @@
 import FastMarquee from "react-fast-marquee";
 
-const WORDS = ["fresas con crema", "tres leches", "biónico", "cake pops", "5 visits = 10% off", "chocoflan", "made with love"];
+const WORDS = ["fresas con crema", "tres leches", "biónico", "cake pops", "chocoflan", "made with love"];
 
 export const Marquee = () => (
   <div data-testid="editorial-ticker" className="border-y border-ink/10 bg-paper py-7">

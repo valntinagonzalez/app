@@ -8,7 +8,6 @@ const LINKS = [
   { id: "treats", label: "Treats" },
   { id: "carta", label: "Menu" },
   ...(SHOW_CHRISTMAS ? [{ id: "navidad", label: "Holiday" }] : []),
-  { id: "club", label: "10% Club" },
   { id: "ubicacion", label: "Visit" },
 ];
 

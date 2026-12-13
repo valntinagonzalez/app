@@ -27,6 +27,7 @@ Local dessert lovers in West Jordan / Salt Lake County (Spanish-speaking).
 - Light minimal "flower wall" look inspired by the shop interior (Josefin Sans + Fraunces italic + Manrope), components in /components/bloom
 - Realistic rose petal PNGs (/public/petals) falling on canvas with 3D tumble
 - All photos are the owner's own (no stock); DoorDash prices removed from menu & holiday list (data kept in menuData.js)
+- Loyalty "5 visits = 10% off" section removed at owner's request (nav link + marquee word too)
 
 ## Redesign (2026-12-13)
 - Owner disliked pink romantic style; new monochrome black/ivory boutique look matching store logo (Tenor Sans + Cormorant italic + Jost), pink only in petals/accents
