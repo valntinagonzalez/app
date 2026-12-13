@@ -73,6 +73,19 @@ export const MENU = [
       ["Whole Vanilla Cake", "$45.00", "$53.99"],
     ],
   },
+  {
+    k: "bebidas",
+    t: "Coffee & Drinks",
+    cols: ["Price", "DoorDash"],
+    items: [
+      ["Americano 12 oz", "$3.00", "$3.59"],
+      ["Americano 16 oz", "$4.00", "$4.75"],
+      ["Americano 20 oz", "$5.00", "$5.99"],
+      ["Café de Olla 12 oz", "$4.00", "$4.75"],
+      ["Café de Olla 16 oz", "$5.00", "$5.99"],
+      ["Café de Olla 20 oz", "$6.00", "$7.25"],
+    ],
+  },
 ];
 
 export const SEASONAL = [
