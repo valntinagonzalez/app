@@ -23,6 +23,11 @@ Local dessert lovers in West Jordan / Salt Lake County (Spanish-speaking).
 - Site translated to English; macarons removed (not sold)
 - Owner's real photos used (hero cookies & cream cake, polar bears, push-up pops, cookie bags, gift box); bento now Whole Cakes / Slices / Fruit / Cookies / Cake Pops
 
+## Redesign 3 (2026-12-13)
+- Light minimal "flower wall" look inspired by the shop interior (Josefin Sans + Fraunces italic + Manrope), components in /components/bloom
+- Realistic rose petal PNGs (/public/petals) falling on canvas with 3D tumble
+- All photos are the owner's own (no stock); DoorDash prices removed from menu & holiday list (data kept in menuData.js)
+
 ## Redesign (2026-12-13)
 - Owner disliked pink romantic style; new monochrome black/ivory boutique look matching store logo (Tenor Sans + Cormorant italic + Jost), pink only in petals/accents
 - Store logo in nav + footer; components moved to /components/site (porch/ keeps config, menuData, Icons, Petals)

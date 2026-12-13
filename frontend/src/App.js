@@ -2,16 +2,16 @@ import { useEffect, useState } from "react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import "@/App.css";
-import { Petals } from "@/components/porch/Petals";
-import { Nav } from "@/components/site/Nav";
-import { Hero } from "@/components/site/Hero";
-import { Marquee } from "@/components/site/Marquee";
-import { Treats } from "@/components/site/Treats";
-import { MenuList } from "@/components/site/MenuList";
-import { Loyalty } from "@/components/site/Loyalty";
-import { Christmas } from "@/components/site/Christmas";
-import { Visit } from "@/components/site/Visit";
-import { Footer } from "@/components/site/Footer";
+import { Petals } from "@/components/bloom/Petals";
+import { Nav } from "@/components/bloom/Nav";
+import { Hero } from "@/components/bloom/Hero";
+import { Marquee } from "@/components/bloom/Marquee";
+import { Treats } from "@/components/bloom/Treats";
+import { MenuList } from "@/components/bloom/MenuList";
+import { Loyalty } from "@/components/bloom/Loyalty";
+import { Christmas } from "@/components/bloom/Christmas";
+import { Visit } from "@/components/bloom/Visit";
+import { Footer } from "@/components/bloom/Footer";
 import { SHOW_CHRISTMAS } from "@/components/porch/config";
 
 function App() {
@@ -36,7 +36,7 @@ function App() {
   }, []);
 
   return (
-    <div className="App grain bg-ivory font-body text-ink">
+    <div className="App bg-paper font-body text-ink">
       <Petals running={petals} />
       <Nav petals={petals} setPetals={setPetals} />
       <main>
