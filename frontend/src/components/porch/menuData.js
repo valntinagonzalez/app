@@ -1,8 +1,8 @@
 export const MENU = [
   {
     k: "porciones",
-    t: "Postres por porción",
-    cols: ["Local", "DoorDash"],
+    t: "Desserts by the slice",
+    cols: ["In-store", "DoorDash"],
     items: [
       ["Tres Leches", "$7.50", "$8.99"],
       ["Cake of the Day", "$7.00", "$8.25"],
@@ -24,7 +24,7 @@ export const MENU = [
   {
     k: "fruta",
     t: "Fruit & Specialties",
-    cols: ["Local S / L", "DoorDash S / L"],
+    cols: ["In-store S / L", "DoorDash S / L"],
     items: [
       ["Biónico", "$9.50 / $14", "$11.25 / $16.50"],
       ["California Salad", "$9 / $13", "$10.75 / $15.49"],
@@ -38,7 +38,7 @@ export const MENU = [
   {
     k: "galletas",
     t: "Cookies & Bites",
-    cols: ["Local desde", "DoorDash desde"],
+    cols: ["In-store from", "DoorDash from"],
     items: [
       ["Carrot & Cream Cheese Cookie", "$2.50", "$2.99"],
       ["Carrot Cookie", "$1.00", "$1.25"],
@@ -55,8 +55,8 @@ export const MENU = [
   },
   {
     k: "pasteles",
-    t: "Pasteles enteros",
-    cols: ["Local", "DoorDash"],
+    t: "Whole cakes",
+    cols: ["In-store", "DoorDash"],
     items: [
       ["Mini Cake", "$12.00", "$14.25"],
       ["Small Cake", "$18.00", "$21.25"],

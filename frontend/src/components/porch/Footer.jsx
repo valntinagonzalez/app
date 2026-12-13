@@ -7,7 +7,7 @@ export const Footer = () => (
       <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
         <div className="flex items-center gap-4">
           <Logo className="h-16 w-16" />
-          <p className="font-hand text-3xl text-rose-300">hecho con amor, servido con dulzura</p>
+          <p className="font-hand text-3xl text-rose-300">made with love, served with sweetness</p>
         </div>
         <div className="flex items-center gap-3">
           {[["ig", "instagram", Instagram], ["fb", "facebook", Facebook], ["tt", "tiktok", TikTok]].map(([id, k, I]) => (

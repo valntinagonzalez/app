@@ -5,9 +5,9 @@ import { Instagram, Facebook, TikTok } from "./Icons";
 import { IMG, SOCIAL, scrollToId } from "./config";
 
 const LINES = [
-  { t: "Dulzura", c: "" },
-  { t: "hecha en", c: "italic text-rose-600" },
-  { t: "el porche.", c: "" },
+  { t: "Sweetness", c: "" },
+  { t: "baked on", c: "italic text-rose-600" },
+  { t: "the porch.", c: "" },
 ];
 const ease = [0.22, 1, 0.36, 1];
 
@@ -46,17 +46,17 @@ const Tilt = () => {
         className="relative"
       >
         <div className="arch overflow-hidden shadow-[0_40px_80px_-30px_rgba(74,29,47,0.55)]">
-          <img data-testid="hero-featured-image" src={IMG.hero} alt="Pastel rosa decorado con flores" className="aspect-[4/5] w-full object-cover" />
+          <img data-testid="hero-featured-image" src={IMG.hero} alt="Cookies and cream birthday cake by The Porch" className="aspect-[4/5] w-full object-cover" />
         </div>
         <div style={{ transform: "translateZ(70px)" }} className="absolute left-2 bottom-10 w-32 overflow-hidden rounded-2xl border-4 border-[#FFF7F8] shadow-xl sm:-left-10 sm:w-44">
-          <img src={IMG.macarons} alt="Macarons rosados" className="aspect-square w-full object-cover" />
+          <img src={IMG.polarBears} alt="Polar bear cookies" className="aspect-square w-full object-cover" />
         </div>
         <div style={{ transform: "translateZ(90px)" }} className="absolute right-2 top-8 grid h-24 w-24 place-items-center sm:-right-8 sm:h-28 sm:w-28">
           <svg viewBox="0 0 100 100" className="spin-slow absolute inset-0 h-full w-full">
             <defs><path id="circ" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" /></defs>
             <circle cx="50" cy="50" r="49" fill="#E11D48" />
-            <text fill="#FFF7F8" fontSize="10.5" letterSpacing="2.4" fontWeight="600">
-              <textPath href="#circ">5 VISITAS · 10% OFF · 5 VISITAS · 10% OFF ·</textPath>
+            <text fill="#FFF7F8" fontSize="10.5" letterSpacing="0" fontWeight="600">
+              <textPath href="#circ" textLength="236" lengthAdjust="spacing">5 VISITS · 10% OFF · 5 VISITS · 10% OFF ·</textPath>
             </text>
           </svg>
           <span className="relative font-display text-2xl italic text-white">10%</span>
@@ -86,14 +86,14 @@ export const Hero = () => {
             {LINES.map((l, i) => <MaskLine key={l.t} i={i} className={l.c}>{l.t}</MaskLine>)}
           </h1>
           <motion.p data-testid="hero-subtitle" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 1 }} className="mt-8 max-w-md text-base leading-relaxed text-plum/75 md:text-lg">
-            Pasteles, postres y antojos horneados con cariño en <span className="font-hand text-2xl text-rose-600">The Porch</span> — para compartir en la mesa, en el porche o en cualquier momento dulce.
+            Cakes, desserts and sweet treats baked with love at <span className="font-hand text-2xl text-rose-600">The Porch</span> — made for sharing at the table, on the porch, or any sweet moment.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05, duration: 0.8, ease }} className="mt-10 flex flex-wrap items-center gap-3">
             <button data-testid="hero-menu-button" onClick={() => scrollToId("menu")} className="group flex items-center gap-2 rounded-full bg-plum px-7 py-4 text-sm font-semibold text-white transition-colors duration-300 hover:bg-rose-600">
-              Ver delicias <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:rotate-[-45deg]" />
+              See our treats <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:rotate-[-45deg]" />
             </button>
             <button data-testid="hero-location-button" onClick={() => scrollToId("ubicacion")} className="flex items-center gap-2 rounded-full border border-plum/25 px-7 py-4 text-sm font-semibold text-plum transition-colors duration-300 hover:border-rose-600 hover:text-rose-600">
-              <MapPin className="h-4 w-4" /> Cómo llegar
+              <MapPin className="h-4 w-4" /> Get directions
             </button>
           </motion.div>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3 }} className="mt-10 flex items-center gap-3">

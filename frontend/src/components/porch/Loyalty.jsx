@@ -5,16 +5,16 @@ import { Reveal, Eyebrow } from "./Reveal";
 import { Logo, Petal } from "./Icons";
 
 const STEPS = [
-  ["Compra", "En cada visita recibe tu ticket."],
-  ["Junta 5", "Guarda tus tickets de 5 visitas."],
-  ["Disfruta", "Preséntalos y obtén 10% de descuento."],
+  ["Buy", "Get a ticket with every visit."],
+  ["Collect 5", "Save your tickets from 5 visits."],
+  ["Enjoy", "Show them and get 10% off."],
 ];
 
 const Stamp = ({ n, on, onClick }) => (
   <button
     data-testid={`loyalty-stamp-${n}`}
     onClick={onClick}
-    aria-label={`Visita ${n}`}
+    aria-label={`Visit ${n}`}
     className={`relative grid aspect-square w-full place-items-center rounded-full border-2 border-dashed transition-colors duration-300 ${on ? "border-rose-600 bg-rose-50" : "border-plum/25 hover:border-rose-400"}`}
   >
     <AnimatePresence>
@@ -39,7 +39,7 @@ const Ticket = () => {
           <Logo className="h-11 w-11" />
           <div>
             <p className="font-display text-xl leading-none text-plum">The Porch</p>
-            <p className="text-xs uppercase tracking-[0.2em] text-plum/70">Ticket de lealtad</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-plum/70">Loyalty ticket</p>
           </div>
         </div>
         <span className="font-hand text-2xl text-rose-600">{count}/5</span>
@@ -53,13 +53,13 @@ const Ticket = () => {
         <AnimatePresence initial={false}>
           <motion.p key={done ? "d" : "p"} data-testid="loyalty-status-message" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="text-sm text-plum/80">
             {done ? (
-              <span className="flex items-center gap-2 font-display text-3xl italic text-rose-600"><Check className="h-6 w-6" /> ¡10% OFF!</span>
+              <span className="flex items-center gap-2 font-display text-3xl italic text-rose-600"><Check className="h-6 w-6" /> 10% OFF!</span>
             ) : (
-              <>Toca los sellos para ver cómo funciona · faltan <b className="text-plum">{5 - count}</b></>
+              <>Tap the stamps to see how it works · <b className="text-plum">{5 - count}</b> to go</>
             )}
           </motion.p>
         </AnimatePresence>
-        <button data-testid="loyalty-reset-button" onClick={() => setCount(0)} aria-label="Reiniciar" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-rose-100 text-rose-700 transition-transform duration-300 hover:rotate-[-90deg]">
+        <button data-testid="loyalty-reset-button" onClick={() => setCount(0)} aria-label="Reset" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-rose-100 text-rose-700 transition-transform duration-300 hover:rotate-[-90deg]">
           <RotateCcw className="h-4 w-4" />
         </button>
       </div>
@@ -72,12 +72,12 @@ export const Loyalty = () => (
     <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-2">
       <div>
         <Reveal>
-          <Eyebrow>Club de visitas</Eyebrow>
+          <Eyebrow>Loyalty club</Eyebrow>
           <h2 className="font-display text-5xl leading-[1] text-plum sm:text-6xl">
-            5 visitas,<br /><em className="text-rose-600">10% off.</em>
+            5 visits,<br /><em className="text-rose-600">10% off.</em>
           </h2>
           <p className="mt-6 max-w-md text-base leading-relaxed text-plum/75 md:text-lg">
-            Te premiamos por volver. Junta los tickets de 5 visitas y en tu siguiente compra te damos un 10% de descuento.
+            We love seeing you again. Collect your tickets from 5 visits and get 10% off your next purchase.
           </p>
         </Reveal>
         <ol className="mt-10 space-y-4">

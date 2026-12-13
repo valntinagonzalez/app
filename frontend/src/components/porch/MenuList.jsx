@@ -27,12 +27,12 @@ export const MenuList = () => {
       <div className="grid gap-12 lg:grid-cols-[0.8fr_1.6fr]">
         <Reveal>
           <div className="lg:sticky lg:top-28">
-            <Eyebrow>La carta</Eyebrow>
+            <Eyebrow>The menu</Eyebrow>
             <h2 className="font-display text-5xl leading-[1] text-plum sm:text-6xl">
-              Nuestro <em className="text-rose-600">menú.</em>
+              Our <em className="text-rose-600">menu.</em>
             </h2>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-plum/75 md:text-base">
-              Precios en tienda y en DoorDash (disponible pronto). Pregunta por el pastel del día.
+              In-store and DoorDash prices (DoorDash coming soon). Ask about our cake of the day.
             </p>
             <div className="mt-8 flex flex-wrap gap-2 lg:flex-col lg:items-start">
               {MENU.map((c) => (
@@ -51,7 +51,7 @@ export const MenuList = () => {
         <Reveal delay={0.1}>
           <div data-testid="menu-list" className="rounded-[2rem] border border-rose-200 bg-white/70 p-5 backdrop-blur-sm sm:p-9">
             <div className="hidden grid-cols-[1fr_9rem_9rem] gap-x-4 border-b border-plum/20 pb-3 text-xs font-semibold uppercase tracking-[0.2em] text-rose-700 sm:grid">
-              <span>Producto</span>
+              <span>Item</span>
               <span className="text-right">{cat.cols[0]}</span>
               <span className="text-right">{cat.cols[1]}</span>
             </div>

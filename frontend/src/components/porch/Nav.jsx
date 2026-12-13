@@ -5,11 +5,11 @@ import { Logo, DoorDash } from "./Icons";
 import { SHOW_CHRISTMAS, scrollToId } from "./config";
 
 const LINKS = [
-  { id: "menu", label: "Delicias" },
-  { id: "carta", label: "Menú" },
-  { id: "club", label: "Club 10%" },
-  ...(SHOW_CHRISTMAS ? [{ id: "navidad", label: "Navidad" }] : []),
-  { id: "ubicacion", label: "Ubicación" },
+  { id: "menu", label: "Treats" },
+  { id: "carta", label: "Menu" },
+  { id: "club", label: "10% Club" },
+  ...(SHOW_CHRISTMAS ? [{ id: "navidad", label: "Christmas" }] : []),
+  { id: "ubicacion", label: "Visit us" },
 ];
 
 export const Nav = ({ petals, setPetals }) => {
@@ -37,17 +37,17 @@ export const Nav = ({ petals, setPetals }) => {
         </div>
         <div className="flex items-center gap-2">
           <span data-testid="nav-doordash-pill" className="hidden items-center gap-1.5 rounded-full bg-rose-100 px-3 py-1.5 text-xs font-semibold text-rose-700 sm:flex">
-            <DoorDash className="h-4 w-4" /> DoorDash · Pronto
+            <DoorDash className="h-4 w-4" /> DoorDash · Soon
           </span>
           <button
             data-testid="nav-petal-toggle"
             onClick={() => setPetals(!petals)}
-            aria-label={petals ? "Pausar pétalos" : "Activar pétalos"}
+            aria-label={petals ? "Pause petals" : "Play petals"}
             className={`grid h-10 w-10 place-items-center rounded-full transition-colors duration-300 ${petals ? "bg-rose-600 text-white" : "bg-rose-100 text-rose-700"}`}
           >
             <Flower2 className="h-5 w-5" />
           </button>
-          <button data-testid="nav-mobile-toggle" onClick={() => setOpen(!open)} className="grid h-10 w-10 place-items-center rounded-full bg-plum text-white md:hidden" aria-label="Menú">
+          <button data-testid="nav-mobile-toggle" onClick={() => setOpen(!open)} className="grid h-10 w-10 place-items-center rounded-full bg-plum text-white md:hidden" aria-label="Menu">
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>

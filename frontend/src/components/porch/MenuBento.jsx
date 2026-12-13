@@ -3,11 +3,11 @@ import { Reveal, Eyebrow } from "./Reveal";
 import { IMG } from "./config";
 
 const ITEMS = [
-  { k: "pasteles", t: "Pasteles", d: "Para cumpleaños, celebraciones o porque sí.", img: IMG.layer, cls: "md:col-span-2 md:row-span-2" },
-  { k: "macarons", t: "Macarons", d: "Pequeños, delicados y rosados.", img: IMG.macRed, cls: "" },
-  { k: "cupcakes", t: "Cupcakes", d: "Con betún suave y mucho cariño.", img: IMG.cupcakes, cls: "" },
-  { k: "rebanadas", t: "Rebanadas", d: "Tu antojo de la tarde.", img: IMG.slice, cls: "" },
-  { k: "panaderia", t: "Panadería dulce", d: "Recién salido del horno.", img: IMG.pastries, cls: "" },
+  { k: "cakes", t: "Whole Cakes", d: "For birthdays, celebrations, or just because.", img: IMG.layer, cls: "md:col-span-2 md:row-span-2" },
+  { k: "slices", t: "Slices", d: "Tres leches, chocoflan, tiramisú & more.", img: IMG.slice, cls: "" },
+  { k: "fruit", t: "Fruit & Specialties", d: "Biónico, fresas con crema & more.", img: IMG.fruit, cls: "" },
+  { k: "cookies", t: "Cookies", d: "Fresh-baked, every single day.", img: IMG.cookies, cls: "" },
+  { k: "pops", t: "Cake Pops", d: "Classic and push-up pops.", img: IMG.pushPops, cls: "" },
 ];
 
 const Card = ({ it, i }) => (
@@ -38,14 +38,14 @@ export const MenuBento = () => (
   <section id="menu" data-testid="menu-section" className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
     <div className="mb-14 grid gap-6 md:grid-cols-2 md:items-end">
       <Reveal>
-        <Eyebrow>Nuestras delicias</Eyebrow>
+        <Eyebrow>Our treats</Eyebrow>
         <h2 className="font-display text-5xl leading-[1] text-plum sm:text-6xl">
-          Antojos con <em className="text-rose-600">alma</em> de casa.
+          Homemade <em className="text-rose-600">sweetness</em>, every day.
         </h2>
       </Reveal>
       <Reveal delay={0.1}>
         <p className="max-w-md text-base leading-relaxed text-plum/75 md:ml-auto md:text-lg">
-          Cada postre se prepara a mano, en pequeñas tandas y con ingredientes que se sienten. Pregunta por nuestras opciones del día en redes sociales.
+          Every dessert is made by hand in small batches. Follow us on social media to see what's fresh today.
         </p>
       </Reveal>
     </div>

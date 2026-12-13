@@ -19,6 +19,10 @@ Local dessert lovers in West Jordan / Salt Lake County (Spanish-speaking).
 - Location: map embed, directions, hours "muy pronto", DoorDash available soon, socials; footer
 - SVG logo + favicon
 
+## Update (2026-12-13)
+- Site translated to English; macarons removed (not sold)
+- Owner's real photos used (hero cookies & cream cake, polar bears, push-up pops, cookie bags, gift box); bento now Whole Cakes / Slices / Fruit / Cookies / Cake Pops
+
 ## Backlog
 - P1: Replace stock photos with the owner's real product photos
 - P1: Add opening hours once known; activate DoorDash link when live
