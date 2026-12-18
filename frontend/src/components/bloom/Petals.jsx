@@ -7,15 +7,15 @@ const make = (w, h, initial) => {
   return {
     x: Math.random() * w,
     y: initial ? Math.random() * h : -60 - Math.random() * 200,
-    s: 16 + depth * 26,
-    vy: 0.35 + depth * 0.9,
+    s: 12 + depth * 16,
+    vy: 0.3 + depth * 0.6,
     vx: -0.2 + Math.random() * 0.4,
     rot: Math.random() * Math.PI * 2,
     vr: -0.012 + Math.random() * 0.024,
     sway: Math.random() * Math.PI * 2,
     flip: Math.random() * Math.PI * 2,
     vf: 0.015 + Math.random() * 0.03,
-    a: 0.75 + depth * 0.25,
+    a: 0.45 + depth * 0.35,
     img: Math.floor(Math.random() * SRC.length),
   };
 };
@@ -38,7 +38,7 @@ export const Petals = ({ running }) => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
-    const petals = Array.from({ length: w < 640 ? 10 : 18 }, () => make(w, h, true));
+    const petals = Array.from({ length: w < 640 ? 6 : 10 }, () => make(w, h, true));
     const tick = () => {
       ctx.clearRect(0, 0, w, h);
       petals.forEach((p, i) => {

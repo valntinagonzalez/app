@@ -147,4 +147,8 @@ export const itemPhoto = (name, IMG) =>
     "Small Cake": IMG.hero,
     "Ferrero Cake": m("ferrero-cake"),
     "Raffaello Cake": m("raffaello-cake"),
+    "Christmas Cake Pops": IMG.pushPops,
+    "Christmas Cottage Cake": IMG.cottage,
+    "Cookie Gift Box": IMG.giftBox,
+    "Snowy Polar Bear Cookies": IMG.polarBears,
   }[name] || (name.startsWith("Americano") ? m("americano") : m("cafe-de-olla")));

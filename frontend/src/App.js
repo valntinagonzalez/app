@@ -2,16 +2,24 @@ import { useEffect, useState } from "react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import "@/App.css";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { Toaster } from "@/components/ui/sonner";
 import { Petals } from "@/components/bloom/Petals";
-import { Nav } from "@/components/bloom/Nav";
-import { Hero } from "@/components/bloom/Hero";
-import { Marquee } from "@/components/bloom/Marquee";
-import { Treats } from "@/components/bloom/Treats";
-import { MenuList } from "@/components/bloom/MenuList";
-import { Christmas } from "@/components/bloom/Christmas";
-import { Visit } from "@/components/bloom/Visit";
-import { Footer } from "@/components/bloom/Footer";
-import { SHOW_CHRISTMAS } from "@/components/porch/config";
+import { Florals } from "@/components/bloom/Shell";
+import Home from "@/pages/Home";
+import MenuPage from "@/pages/MenuPage";
+import CustomCakes from "@/pages/CustomCakes";
+import About from "@/pages/About";
+import { Pickup, Delivery } from "@/pages/Order";
+
+const ScrollTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
+    else window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+};
 
 function App() {
   const [petals, setPetals] = useState(
@@ -34,19 +42,24 @@ function App() {
     };
   }, []);
 
+  const p = { petals, setPetals };
   return (
-    <div className="App bg-paper font-body text-ink">
-      <Petals running={petals} />
-      <Nav petals={petals} setPetals={setPetals} />
-      <main>
-        <Hero />
-        <Marquee />
-        <Treats />
-        <MenuList />
-        {SHOW_CHRISTMAS && <Christmas />}
-        <Visit />
-      </main>
-      <Footer />
+    <div className="App relative min-h-screen bg-paper font-body text-ink">
+      <BrowserRouter>
+        <ScrollTop />
+        <Florals />
+        <Petals running={petals} />
+        <Routes>
+          <Route path="/" element={<Home {...p} />} />
+          <Route path="/menu" element={<MenuPage {...p} />} />
+          <Route path="/custom-cakes" element={<CustomCakes {...p} />} />
+          <Route path="/about" element={<About {...p} />} />
+          <Route path="/pickup" element={<Pickup {...p} />} />
+          <Route path="/delivery" element={<Delivery {...p} />} />
+          <Route path="*" element={<Home {...p} />} />
+        </Routes>
+        <Toaster position="top-center" />
+      </BrowserRouter>
     </div>
   );
 }
