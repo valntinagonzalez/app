@@ -5,6 +5,8 @@ import { CakeBuilder } from "../components/bloom/CakeBuilder";
 import { QuoteDialog } from "../components/bloom/QuoteDialog";
 import { IMG } from "../components/porch/config";
 
+const EXAMPLES = [["birthday", "Birthday celebration"], ["cakes", "Fruit and chocolate cakes"], ["cheesecake", "Cheesecake sampler"]];
+
 export default function CustomCakes(props) {
   const [builder, setBuilder] = useState(false);
   const [quote, setQuote] = useState(false);
@@ -15,7 +17,7 @@ export default function CustomCakes(props) {
       <div className="grid items-center gap-10 lg:grid-cols-2">
         <Reveal>
           <div className="overflow-hidden rounded-[2rem]">
-            <img src={IMG.hero} alt="Custom cookies and cream birthday cake" className="aspect-[4/5] w-full object-cover sm:aspect-[4/3] lg:aspect-[4/5]" />
+            <img src="/scenes/cakes.webp" alt="Custom cakes by The Porch" className="aspect-[4/3] w-full object-cover" />
           </div>
         </Reveal>
         <Reveal delay={0.1}>
@@ -25,6 +27,11 @@ export default function CustomCakes(props) {
             <PastelLink onClick={() => setQuote(true)} tone={TONES.lilac} testid="custom-quote-btn">Request a Custom Quote</PastelLink>
           </div>
         </Reveal>
+      </div>
+      <div data-testid="custom-examples" className="mt-10 grid grid-cols-3 gap-3 sm:gap-5">
+        {[["cookies-cake", IMG.hero, "Cookies and cream cake"], ...EXAMPLES.map(([k, a]) => [k, `/scenes/${k}.webp`, a])].slice(0, 3).map(([k, src, alt]) => (
+          <div key={k} className="aspect-square overflow-hidden rounded-[1.25rem]"><img src={src} alt={alt} className="h-full w-full object-cover" /></div>
+        ))}
       </div>
       <CakeBuilder open={builder} onOpenChange={setBuilder} />
       <QuoteDialog open={quote} onOpenChange={setQuote} />

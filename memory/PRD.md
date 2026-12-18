@@ -23,6 +23,13 @@ Local dessert lovers in West Jordan / Salt Lake County (Spanish-speaking).
 - Site translated to English; macarons removed (not sold)
 - Owner's real photos used (hero cookies & cream cake, polar bears, push-up pops, cookie bags, gift box); bento now Whole Cakes / Slices / Fruit / Cookies / Cake Pops
 
+## Reference-flow rebuild (2026-12-18)
+- Owner wants page to WORK like the reference video (not copy its tone) and use the images from the products video
+- Product video frames extracted to /public/scenes (cakes, slices, cups, cookies, birthday, christmas, cheesecake + crops)
+- Home (pages/Welcome.jsx): wordmark, image carousel (auto + pause), 5 pastel buttons; Pickup/Delivery open modals (OrderDialog) with Explore Menu / Visit Us
+- Menu (pages/MenuBoard.jsx): tabs Desserts/Fruit/Drinks/Holiday/Savory Bites, category cards (photo + list + price) like reference; per-item AI photos removed
+- Custom Cakes uses video images + example thumbnails
+
 ## Restructure (2026-12-18)
 - Multi-page (react-router): / welcome (wordmark, products video, 5 pastel buttons), /pickup, /delivery, /menu, /custom-cakes, /about
 - Menu tabs: Desserts (slice/cookies/whole), Fruit, Drinks, Holiday (SHOW_CHRISTMAS), Savory Bites (coming soon: tortas, sandwiches, quesadillas — pending health/fire dept)
