@@ -23,6 +23,9 @@ Local dessert lovers in West Jordan / Salt Lake County (Spanish-speaking).
 - Site translated to English; macarons removed (not sold)
 - Owner's real photos used (hero cookies & cream cake, polar bears, push-up pops, cookie bags, gift box); bento now Whole Cakes / Slices / Fruit / Cookies / Cake Pops
 
+- Home buttons added: Surprise Trays (/surprise-trays, SMS request) and Savory Bites (/savory-bites, coming soon)
+- About: 8-photo gallery of shop exterior/interior (owner photos). Phone corrected to (385) 361-3064 from shop sign
+
 ## Reference-flow rebuild (2026-12-18)
 - Owner wants page to WORK like the reference video (not copy its tone) and use the images from the products video
 - Product video frames extracted to /public/scenes (cakes, slices, cups, cookies, birthday, christmas, cheesecake + crops)

@@ -19,9 +19,9 @@ const OWN = "https://customer-assets-cm19k8pv.emergentagent.net/job_rosa-rosada-
 export const LOGO = `${OWN}60b6646ac64c4f59_c8d30a71-d9e9-4329-b8f8-76e83b5861b8.jpeg`;
 export const VIDEO = `${OWN}7930479ce2008fe6_f83a32da-a0a1-4715-8c1d-ff811061eb03.mp4`;
 
-// Text number for custom cake requests (taken from the owner's reference video)
-export const PHONE_DISPLAY = "(361) 361-3064";
-export const PHONE_SMS = "+13613613064";
+// Text number for custom orders (from the shop's street sign)
+export const PHONE_DISPLAY = "(385) 361-3064";
+export const PHONE_SMS = "+13853613064";
 export const smsLink = (body) => `sms:${PHONE_SMS}?&body=${encodeURIComponent(body)}`;
 
 export const HOURS = [

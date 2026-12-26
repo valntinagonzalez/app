@@ -12,6 +12,8 @@ export default function Welcome({ petals, setPetals }) {
     { label: "Order Delivery", tone: TONES.mint, onClick: () => setOrder("delivery"), id: "delivery" },
     { label: "Explore Our Menu", tone: TONES.lilac, to: "/menu", id: "menu" },
     { label: "Custom Cakes", tone: TONES.peach, to: "/custom-cakes", id: "custom-cakes" },
+    { label: "Surprise Trays", tone: TONES.pink, to: "/surprise-trays", id: "surprise-trays" },
+    { label: "Savory Bites", tone: TONES.mint, to: "/savory-bites", id: "savory-bites" },
     { label: "About Us", tone: TONES.butter, to: "/about", id: "about" },
   ];
 
@@ -27,7 +29,7 @@ export default function Welcome({ petals, setPetals }) {
       </motion.div>
       <nav data-testid="home-main-buttons" className="mt-8 grid w-full gap-3 sm:grid-cols-2">
         {BUTTONS.map((b, i) => (
-          <motion.div key={b.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease, delay: 0.3 + i * 0.07 }} className={i === 4 ? "sm:col-span-2 sm:mx-auto sm:w-1/2" : ""}>
+          <motion.div key={b.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease, delay: 0.3 + i * 0.07 }} className={i === 6 ? "sm:col-span-2 sm:mx-auto sm:w-1/2" : ""}>
             <PastelLink to={b.to} onClick={b.onClick} tone={b.tone} testid={`home-btn-${b.id}`}>{b.label}</PastelLink>
           </motion.div>
         ))}

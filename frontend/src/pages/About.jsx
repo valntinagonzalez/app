@@ -1,7 +1,20 @@
 import { Page, PageTitle } from "../components/bloom/Shell";
 import { PastelLink, TONES, Reveal } from "../components/bloom/Ui";
 import { HoursList } from "./Order";
-import { IMG, MAP_EMBED, MAP_DIRECTIONS } from "../components/porch/config";
+import { MAP_EMBED, MAP_DIRECTIONS } from "../components/porch/config";
+
+const OWN = "https://customer-assets-cm19k8pv.emergentagent.net/job_rosa-rosada--2hgieau2/artifacts/";
+const FRONT = `${OWN}2bac8b25a817bd82_IMG_8082.jpeg`;
+const GALLERY = [
+  [`${OWN}546475c24c9fc0e8_IMG_8087.jpeg`, "Our dining room"],
+  [`${OWN}2fe1f3aed6f103e3_IMG_8086.jpeg`, "Fresh treats every day"],
+  [`${OWN}df8c462e7a9d9072_IMG_8090.jpeg`, "A sweet little corner"],
+  [`${OWN}4149773d25745c7a_IMG_8088.jpeg`, "Our front porch"],
+  [`${OWN}c703be97d4edaf82_IMG_8084.jpeg`, "Cozy tables inside"],
+  [`${OWN}dc68acbaa167f61c_IMG_8089.jpeg`, "Coffee, juices & more"],
+  [`${OWN}d991e951b9c82b40_IMG_8081.jpeg`, "Find us on Redwood Rd"],
+  [`${OWN}ce4b341199d6d594_IMG_8083.jpeg`, "Parking in back"],
+];
 
 export default function About(props) {
   return (
@@ -10,7 +23,7 @@ export default function About(props) {
       <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
         <Reveal>
           <div className="overflow-hidden rounded-[2rem]">
-            <img src={IMG.cottage} alt="The Porch shop with its flower wall" className="aspect-[4/3] w-full object-cover" />
+            <img src={FRONT} alt="Front of The Porch Bakery and Desserts" className="aspect-[4/3] w-full object-cover" />
           </div>
         </Reveal>
         <Reveal delay={0.1}>
@@ -18,6 +31,16 @@ export default function About(props) {
             Welcome to The Porch Bakery and Desserts, a little place in West Jordan to enjoy your favorite sweets, fresh fruit, and a cozy cup of coffee. From a slice of cake to a special celebration, we love being part of your day.
           </p>
         </Reveal>
+      </div>
+      <div data-testid="about-gallery" className="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+        {GALLERY.map(([src, cap], i) => (
+          <Reveal key={src} delay={i * 0.08}>
+            <figure data-testid={`about-photo-${i}`}>
+              <div className="overflow-hidden rounded-[1.5rem]"><img src={src} alt={cap} loading="lazy" className="aspect-[3/4] w-full object-cover transition-transform duration-700 hover:scale-105" /></div>
+              <figcaption className="mt-2 text-center font-accent text-sm italic text-ink/65">{cap}</figcaption>
+            </figure>
+          </Reveal>
+        ))}
       </div>
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         <Reveal>

@@ -4,17 +4,17 @@ import { OCCASIONS } from "../porch/cakeData";
 import { smsLink, PHONE_DISPLAY } from "../porch/config";
 import { Field, Select, Input, minDate } from "./Form";
 
-export const QuoteDialog = ({ open, onOpenChange }) => {
+export const QuoteDialog = ({ open, onOpenChange, title = "Custom quote", kind = "Custom quote request", testid = "quote-dialog" }) => {
   const [f, setF] = useState({ name: "", phone: "", occasion: "Birthday", date: "", details: "" });
   const set = (k) => (v) => setF((p) => ({ ...p, [k]: v }));
   const ready = f.name.trim() && f.phone.trim() && f.details.trim();
-  const text = `Hi The Porch! Custom quote request\nName: ${f.name}\nPhone: ${f.phone}\nCelebrating: ${f.occasion}${f.date ? `\nDate: ${f.date}` : ""}\nIdeas: ${f.details}`;
+  const text = `Hi The Porch! ${kind}\nName: ${f.name}\nPhone: ${f.phone}\nCelebrating: ${f.occasion}${f.date ? `\nDate: ${f.date}` : ""}\nIdeas: ${f.details}`;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent data-lenis-prevent data-testid="quote-dialog" className="max-h-[92vh] max-w-lg overflow-y-auto rounded-[2rem] border-0 bg-white p-6 sm:p-8">
+      <DialogContent data-lenis-prevent data-testid={testid} className="max-h-[92vh] max-w-lg overflow-y-auto rounded-[2rem] border-0 bg-white p-6 sm:p-8">
         <DialogHeader>
-          <DialogTitle className="font-head text-2xl font-light uppercase tracking-[0.12em]">Custom quote</DialogTitle>
+          <DialogTitle className="font-head text-2xl font-light uppercase tracking-[0.12em]">{title}</DialogTitle>
           <DialogDescription className="font-accent italic">Tell us your idea — we'll text you back with availability and price.</DialogDescription>
         </DialogHeader>
         <div className="space-y-4">

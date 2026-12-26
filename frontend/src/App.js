@@ -11,6 +11,7 @@ import MenuPage from "@/pages/MenuBoard";
 import CustomCakes from "@/pages/CustomCakes";
 import About from "@/pages/About";
 import { Pickup, Delivery } from "@/pages/Order";
+import { SurpriseTrays, SavoryBites } from "@/pages/Extras";
 
 const ScrollTop = () => {
   const { pathname } = useLocation();
@@ -54,6 +55,8 @@ function App() {
           <Route path="/menu" element={<MenuPage {...p} />} />
           <Route path="/custom-cakes" element={<CustomCakes {...p} />} />
           <Route path="/about" element={<About {...p} />} />
+          <Route path="/surprise-trays" element={<SurpriseTrays {...p} />} />
+          <Route path="/savory-bites" element={<SavoryBites {...p} />} />
           <Route path="/pickup" element={<Pickup {...p} />} />
           <Route path="/delivery" element={<Delivery {...p} />} />
           <Route path="*" element={<Home {...p} />} />
