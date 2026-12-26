@@ -7,6 +7,8 @@ export const TONES = {
   lilac: "bg-[#E6DFF2]",
   peach: "bg-[#FAE2D2]",
   butter: "bg-[#F5ECD3]",
+  sky: "bg-[#DCE8F6]",
+  latte: "bg-[#EDE2D6]",
 };
 
 export const ease = [0.22, 1, 0.36, 1];

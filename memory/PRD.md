@@ -26,6 +26,9 @@ Local dessert lovers in West Jordan / Salt Lake County (Spanish-speaking).
 - Home buttons added: Surprise Trays (/surprise-trays, SMS request) and Savory Bites (/savory-bites, coming soon)
 - About: 8-photo gallery of shop exterior/interior (owner photos). Phone corrected to (385) 361-3064 from shop sign
 
+- Surprise Trays: "Build Your Surprise Tray" builder (trayData.js: Small $20/Medium $25/Large $35, favorites per slot, toppings, flowers +$10, review step, SMS/copy) + custom quote
+- Home buttons now 7 unique pastel tones (added sky, latte)
+
 ## Reference-flow rebuild (2026-12-18)
 - Owner wants page to WORK like the reference video (not copy its tone) and use the images from the products video
 - Product video frames extracted to /public/scenes (cakes, slices, cups, cookies, birthday, christmas, cheesecake + crops)

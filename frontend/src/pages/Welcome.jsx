@@ -12,8 +12,8 @@ export default function Welcome({ petals, setPetals }) {
     { label: "Order Delivery", tone: TONES.mint, onClick: () => setOrder("delivery"), id: "delivery" },
     { label: "Explore Our Menu", tone: TONES.lilac, to: "/menu", id: "menu" },
     { label: "Custom Cakes", tone: TONES.peach, to: "/custom-cakes", id: "custom-cakes" },
-    { label: "Surprise Trays", tone: TONES.pink, to: "/surprise-trays", id: "surprise-trays" },
-    { label: "Savory Bites", tone: TONES.mint, to: "/savory-bites", id: "savory-bites" },
+    { label: "Surprise Trays", tone: TONES.sky, to: "/surprise-trays", id: "surprise-trays" },
+    { label: "Savory Bites", tone: TONES.latte, to: "/savory-bites", id: "savory-bites" },
     { label: "About Us", tone: TONES.butter, to: "/about", id: "about" },
   ];
 
