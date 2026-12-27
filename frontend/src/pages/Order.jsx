@@ -1,16 +1,24 @@
+import { useEffect, useState } from "react";
 import { Clock, MapPin } from "lucide-react";
 import { Page, PageTitle } from "../components/bloom/Shell";
 import { PastelLink, TONES } from "../components/bloom/Ui";
 import { DoorDash } from "../components/porch/Icons";
 import { ADDRESS, HOURS, MAP_DIRECTIONS } from "../components/porch/config";
+import { getBusinessSettings, isBackendConfigured } from "../lib/porchAdminApi";
 
-export const HoursList = () => (
-  <ul data-testid="hours-list" className="space-y-2">
-    {HOURS.map(([d, h]) => (
-      <li key={d} className="flex justify-between gap-6 text-sm text-ink/80"><span>{d}</span><span className="font-medium text-ink">{h}</span></li>
-    ))}
-  </ul>
-);
+export const HoursList = () => {
+  const [hoursText, setHoursText] = useState("");
+  useEffect(() => {
+    if (isBackendConfigured()) getBusinessSettings().then((s) => s?.hours && setHoursText(s.hours)).catch(() => {});
+  }, []);
+  const lines = hoursText ? hoursText.split("\n").filter(Boolean) : HOURS.map(([d, h]) => `${d}: ${h}`);
+  return <ul data-testid="hours-list" className="space-y-2">{lines.map((line, i) => {
+    const splitAt = line.indexOf(":");
+    const day = splitAt >= 0 ? line.slice(0, splitAt) : line;
+    const time = splitAt >= 0 ? line.slice(splitAt + 1).trim() : "";
+    return <li key={`${day}-${i}`} className="flex justify-between gap-6 text-sm text-ink/80"><span>{day}</span><span className="font-medium text-ink">{time}</span></li>;
+  })}</ul>;
+};
 
 const Card = ({ children }) => <div className="mx-auto max-w-xl rounded-[2rem] bg-white/80 p-7 text-center shadow-[0_30px_70px_-45px_rgba(0,0,0,0.35)] backdrop-blur sm:p-10">{children}</div>;
 
