@@ -7,6 +7,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { Petals } from "@/components/bloom/Petals";
 import { Florals } from "@/components/bloom/Shell";
 import Home from "@/pages/Welcome";
+import Admin from "@/pages/Admin";
 import MenuPage from "@/pages/MenuBoard";
 import CustomCakes from "@/pages/CustomCakes";
 import About from "@/pages/About";
@@ -52,6 +53,7 @@ function App() {
         <Petals running={petals} />
         <Routes>
           <Route path="/" element={<Home {...p} />} />
+    <Route path="/admin" element={<Admin />} />
           <Route path="/menu" element={<MenuPage {...p} />} />
           <Route path="/custom-cakes" element={<CustomCakes {...p} />} />
           <Route path="/about" element={<About {...p} />} />
