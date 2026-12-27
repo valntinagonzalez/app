@@ -23,7 +23,17 @@
         Learn how to configure a non-root public URL by running `npm run build`.
         -->
         <title>The Porch Baker and Dessert | West Jordan, UT</title>
-        <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
+        <script>
+window.addEventListener("error",function(e){
+  if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault();return;}
+  var root=document.getElementById("root");
+  if(root){root.innerHTML='<main style="min-height:100vh;background:#fbf7f4;color:#49313b;padding:32px 20px;font-family:sans-serif"><section style="max-width:640px;margin:0 auto;background:white;border-radius:20px;padding:24px"><p style="color:#a46b7e;letter-spacing:3px;font-size:12px">THE PORCH 21</p><h1>Error al cargar la página</h1><p>Este mensaje nos ayudará a corregir el panel:</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#fbf0f3;padding:14px;border-radius:12px">'+String(e.message||e.error||"Error desconocido")+'</pre></section></main>';}
+},true);
+window.addEventListener("unhandledrejection",function(e){
+  var root=document.getElementById("root");
+  if(root){root.innerHTML='<main style="min-height:100vh;background:#fbf7f4;color:#49313b;padding:32px 20px;font-family:sans-serif"><section style="max-width:640px;margin:0 auto;background:white;border-radius:20px;padding:24px"><p style="color:#a46b7e;letter-spacing:3px;font-size:12px">THE PORCH 21</p><h1>Error al cargar el panel</h1><pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#fbf0f3;padding:14px;border-radius:12px">'+String(e.reason&&e.reason.message||e.reason||"Error desconocido")+'</pre></section></main>';}
+});
+</script>
         <script src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
     </head>
     <body>
