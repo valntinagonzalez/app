@@ -39,6 +39,27 @@ window.addEventListener("unhandledrejection",function(e){
     <body>
         <noscript>You need to enable JavaScript to run this app.</noscript>
         <div id="root"></div>
+        <script>
+        (function () {
+          function showDiagnostic(message) {
+            var root = document.getElementById("root");
+            if (!root || root.children.length > 0) return;
+            root.innerHTML = '<main style="min-height:100vh;background:#fbf7f4;color:#49313b;padding:32px 20px;font-family:sans-serif"><section style="max-width:640px;margin:auto;background:white;border-radius:20px;padding:24px"><p style="color:#a46b7e;letter-spacing:3px;font-size:12px">THE PORCH 21</p><h1>No se pudo iniciar la página</h1><p>Información para corregir el problema:</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#fbf0f3;padding:14px;border-radius:12px">' + String(message) + '</pre><p style="font-size:12px">Dirección: ' + location.pathname + '</p></section></main>';
+          }
+          window.addEventListener("error", function (event) {
+            showDiagnostic(event.message || (event.target && (event.target.src || event.target.href)) || "Error de carga de archivo");
+          }, true);
+          window.addEventListener("unhandledrejection", function (event) {
+            showDiagnostic(event.reason && event.reason.message || event.reason || "Error inesperado");
+          });
+          window.setTimeout(function () {
+            var root = document.getElementById("root");
+            if (root && root.children.length === 0) {
+              showDiagnostic("La aplicación no llegó a iniciar. Puede faltar un archivo JavaScript o fallar la carga del código.");
+            }
+          }, 8000);
+        })();
+        </script>
         <!--
       This HTML file is a template.
       If you open it directly in the browser, you will see an empty page.
