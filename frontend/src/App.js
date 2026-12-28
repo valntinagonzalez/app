@@ -61,6 +61,13 @@ function App() {
   );
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.hash.slice(1));
+    if (params.get("type") === "invite" && params.get("access_token") && window.location.pathname !== "/admin") {
+      window.location.replace(`${window.location.origin}/admin${window.location.hash}`);
+    }
+  }, []);
+
+  useEffect(() => {
     const lenis = new Lenis({ duration: 1.2, smoothWheel: true });
     window.__lenis = lenis;
     let raf;
