@@ -3,11 +3,26 @@ const KEY = process.env.REACT_APP_SUPABASE_ANON_KEY || "";
 const SESSION_KEY = "porch21_admin_session";
 
 export const isBackendConfigured = () => Boolean(URL && KEY);
-export const getSession = () => {
-  try { return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); }
-  catch { return null; }
-};
 const saveSession = (session) => localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+export const getSession = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+    const params = new URLSearchParams(window.location.hash.slice(1));
+    const accessToken = params.get("access_token");
+    if (accessToken) {
+      const session = {
+        access_token: accessToken,
+        refresh_token: params.get("refresh_token"),
+        token_type: params.get("token_type") || "bearer",
+        expires_in: Number(params.get("expires_in") || 3600),
+        type: params.get("type") || "",
+      };
+      saveSession(session);
+      return session;
+    }
+    return saved;
+  } catch { return null; }
+};
 const headers = (token, extra = {}) => ({ apikey: KEY, Authorization: `Bearer ${token || KEY}`, ...extra });
 const request = async (path, options = {}, token = null) => {
   if (!isBackendConfigured()) throw new Error("El panel todavía no está conectado a su base de datos.");
@@ -18,6 +33,13 @@ const request = async (path, options = {}, token = null) => {
   if (!response.ok) throw new Error(data?.message || data?.msg || data?.hint || data?.error_description || `Error ${response.status}`);
   return data;
 };
+export async function updatePassword(password, token) {
+  return request("/auth/v1/user", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ password }),
+  }, token);
+}
 export async function signIn(email, password) {
   const data = await request("/auth/v1/token?grant_type=password", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) });
   saveSession(data);
