@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { LockKeyhole, LogOut, Plus, Pencil, Trash2, ImagePlus, Save, Clock3, Package } from "lucide-react";
 import { MENU, SEASONAL } from "../components/porch/menuData";
 import { HOURS } from "../components/porch/config";
-import { getSession, isBackendConfigured, signIn, signOut, listAllProducts, saveProduct, removeProduct, uploadProductImage, getBusinessSettings, saveBusinessSettings, verifyAdmin, saveProducts } from "../lib/porchAdminApi";
+import { getSession, isBackendConfigured, signIn, signOut, updatePassword, listAllProducts, saveProduct, removeProduct, uploadProductImage, getBusinessSettings, saveBusinessSettings, verifyAdmin, saveProducts } from "../lib/porchAdminApi";
 
 const emptyProduct = { id: null, category_key: "porciones", category_title: "Desserts by the slice", name: "", price: "", doordash_price: "", image_url: "", active: true, sort_order: 0 };
 const categories = [...MENU.map(({ k, t }) => ({ key: k, title: t })), { key: "seasonal", title: "Seasonal collection" }];
@@ -13,6 +13,12 @@ export default function Admin() {
   const [isAdmin, setIsAdmin] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmNewPassword, setConfirmNewPassword] = useState("");
+  const [needsPassword, setNeedsPassword] = useState(() => {
+    const params = new URLSearchParams(window.location.hash.slice(1));
+    return params.get("type") === "invite" && Boolean(params.get("access_token"));
+  });
   const [tab, setTab] = useState("products");
   const [products, setProducts] = useState([]);
   const [form, setForm] = useState(emptyProduct);
@@ -40,7 +46,7 @@ export default function Admin() {
   };
 
   useEffect(() => {
-    if (session?.access_token && isBackendConfigured()) {
+    if (!needsPassword && session?.access_token && isBackendConfigured()) {
       load(session.access_token).catch((e) => setError(e.message));
     }
     // Load once for the current saved session.
@@ -53,6 +59,33 @@ export default function Admin() {
     try { const data = await signIn(email, password); setSession(data); await load(data.access_token); }
     catch (e2) { setError(e2.message); }
     finally { setBusy(false); }
+  };
+  const handleSetPassword = async (e) => {
+    e.preventDefault();
+    setBusy(true); setError(""); setMessage("");
+    if (newPassword.length < 8) {
+      setError("La contraseña debe tener al menos 8 caracteres.");
+      setBusy(false);
+      return;
+    }
+    if (newPassword !== confirmNewPassword) {
+      setError("Las contraseñas no coinciden.");
+      setBusy(false);
+      return;
+    }
+    try {
+      await updatePassword(newPassword, session.access_token);
+      window.history.replaceState({}, document.title, window.location.pathname);
+      setNeedsPassword(false);
+      setNewPassword("");
+      setConfirmNewPassword("");
+      await load(session.access_token);
+      setMessage("Contraseña creada correctamente. Ya puedes iniciar sesión con ella.");
+    } catch (e2) {
+      setError(e2.message);
+    } finally {
+      setBusy(false);
+    }
   };
   const edit = (product) => { setForm({ ...product }); setImageFile(null); setTab("edit"); setMessage(""); };
   const newProduct = () => { setForm({ ...emptyProduct, sort_order: products.length + 1 }); setImageFile(null); setTab("edit"); setMessage(""); };
@@ -86,6 +119,8 @@ export default function Admin() {
   const buttonClass = "inline-flex items-center justify-center gap-2 rounded-xl bg-[#713b50] px-4 py-3 text-sm font-semibold text-white disabled:opacity-50";
 
   if (!isBackendConfigured()) return <main className="min-h-screen bg-[#fbf7f4] px-5 py-12 text-[#49313b]"><div className="mx-auto max-w-xl rounded-3xl bg-white p-7 shadow-xl"><p className="text-xs uppercase tracking-[.25em] text-[#a46b7e]">The Porch 21</p><h1 className="mt-3 text-3xl">Panel de administración</h1><p className="mt-4 text-sm leading-6">El panel ya está preparado en el proyecto, pero todavía necesita conectarse a una base de datos segura. Para activarlo se debe crear el proyecto de Supabase y agregar sus dos datos públicos de conexión durante la publicación.</p><p className="mt-4 rounded-xl bg-[#fbf0f3] p-4 text-sm">No ingreses aquí contraseñas ni claves. La configuración se hará en los ajustes de publicación.</p></div></main>;
+
+  if (needsPassword && session?.access_token) return <main className="min-h-screen bg-[#fbf7f4] px-5 py-12 text-[#49313b]"><form onSubmit={handleSetPassword} className="mx-auto max-w-md rounded-3xl bg-white p-7 shadow-xl"><div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f8e7ec]"><LockKeyhole className="text-[#8c4c62]" /></div><p className="text-xs uppercase tracking-[.25em] text-[#a46b7e]">The Porch 21</p><h1 className="mt-2 text-3xl">Crea tu contraseña</h1><p className="mb-6 mt-2 text-sm text-[#806c73]">Elige una contraseña segura para administrar el negocio.</p><label className="mb-2 block text-sm">Nueva contraseña</label><input className={`${inputClass} mb-4`} type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} minLength={8} required autoComplete="new-password" /><label className="mb-2 block text-sm">Confirma tu contraseña</label><input className={`${inputClass} mb-5`} type="password" value={confirmNewPassword} onChange={(e) => setConfirmNewPassword(e.target.value)} minLength={8} required autoComplete="new-password" /><button className={`${buttonClass} w-full`} disabled={busy}>{busy ? "Guardando…" : "Guardar contraseña"}</button>{error && <p className="mt-4 text-sm text-red-700">{error}</p>}</form></main>;
 
   if (!session?.access_token) return <main className="min-h-screen bg-[#fbf7f4] px-5 py-12 text-[#49313b]"><form onSubmit={handleLogin} className="mx-auto max-w-md rounded-3xl bg-white p-7 shadow-xl"><div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f8e7ec]"><LockKeyhole className="text-[#8c4c62]" /></div><p className="text-xs uppercase tracking-[.25em] text-[#a46b7e]">The Porch 21</p><h1 className="mt-2 text-3xl">Acceso privado</h1><p className="mb-6 mt-2 text-sm text-[#806c73]">Inicia sesión para administrar el negocio.</p><label className="mb-2 block text-sm">Correo electrónico</label><input className={`${inputClass} mb-4`} type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" /><label className="mb-2 block text-sm">Contraseña</label><input className={`${inputClass} mb-5`} type="password" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" /><button className={`${buttonClass} w-full`} disabled={busy}>{busy ? "Entrando…" : "Iniciar sesión"}</button>{error && <p className="mt-4 text-sm text-red-700">{error}</p>}</form></main>;
 
